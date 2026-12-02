@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio de Diseño de Anuarios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1b2a44;--gold:#b08d57;--bg:#fdfdfb;--gray:#f1f0ec;--fg:#1b2a44;--mut:#6b7280;--bd:#e7e5df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#ecebe7;color:var(--fg);font:400 14px/1.7 'DM Sans',system-ui,sans-serif}
+.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.top a,.top button{color:var(--fg);text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.top .vc{background:var(--navy);color:#fff;padding:9px 16px;border:0;cursor:pointer}
+.page{max-width:1100px;margin:auto;background:var(--bg)}
+.sec{padding:60px 7%;border-bottom:1px solid var(--bd);position:relative}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.eyebrow:after{content:"";width:46px;height:1px;background:var(--gold)}
+h1,h2,h3.serif{font-family:'Playfair Display',Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+.pg{display:flex;justify-content:space-between;margin-top:34px;padding-top:14px;border-top:1px solid var(--bd);font-size:9px;letter-spacing:.2em;color:#a3a3a3;text-transform:uppercase}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:520px;background:var(--navy);color:#fff}
+.hero .l{padding:60px 9%;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(34px,5.4vw,62px);margin:14px 0 20px}.hero h1 small{display:block;font-size:.62em}
+.hero p{font-size:13px;max-width:340px;opacity:.85}.hero .rule{width:34px;height:1px;background:var(--gold);margin:18px 0}
+.hero .nm{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.hero .nmv{font-size:16px;border-bottom:1px solid rgba(255,255,255,.3);padding:8px 0;margin:6px 0 14px;max-width:300px}
+.hero .r{background:#2b3b57 center/cover;position:relative;min-height:320px}
+.hero .r span{position:absolute;right:20px;bottom:20px;border:1px solid rgba(255,255,255,.6);padding:8px 16px;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+/* presentacion */
+.pres{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.pres h2{font-size:clamp(34px,5vw,58px)}.pres p{color:var(--mut);max-width:420px;font-size:13px;margin-top:22px}
+.toc{border-left:1px solid var(--bd);padding-left:6%}.toc h3{font-family:'Playfair Display',serif;font-weight:400;font-size:20px;margin:0 0 18px}
+.toc a{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--bd);color:var(--fg);text-decoration:none;font-size:12px}
+.toc a b{color:var(--gold);font-size:10px}.toc a i{margin-left:auto;font-style:normal}
+/* galerias */
+.gh{display:grid;grid-template-columns:1.3fr 1fr;gap:6%;align-items:end;margin-bottom:28px}
+.gh h2{font-size:clamp(32px,4.6vw,52px)}.gh p{color:var(--mut);font-size:12px;margin:0}
+.car{position:relative}.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.it{flex:0 0 auto;scroll-snap-align:start}
+.box{height:420px;display:flex;gap:8px;background:var(--gray);cursor:zoom-in;overflow:hidden}
+.box img{height:100%;width:auto;display:block;min-width:120px;background:var(--gray)}
+.cap{display:flex;justify-content:space-between;gap:20px;margin-top:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a3a3a3}.cap b{color:var(--fg)}
+.cap2{display:flex;margin-top:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.cap2 span{flex:1;color:#a3a3a3}.cap2 b{color:var(--fg);display:block}
+.arr{position:absolute;top:190px;width:42px;height:42px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;cursor:pointer;z-index:5;opacity:.9}
+.arr.l{left:-14px}.arr.r{right:-14px}
+.msg{color:var(--mut);padding:30px;background:var(--gray);text-align:center}
+/* info */
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:30px}
+.tw h3{font-family:'Playfair Display',serif;font-weight:400;font-size:20px;margin:0 0 12px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--bd);font-size:12px}.row b{font-weight:500}.row em{font-style:normal;color:var(--gold);font-weight:700;font-size:11px;text-align:right}
+.tw ul{padding-left:16px;margin:0;font-size:11px;color:var(--mut)}.tw li{margin-bottom:8px}
+.note{font-size:11px;color:var(--mut);margin-top:14px}
+.ct{font-size:12px;color:var(--mut)}.ct b{color:var(--fg)}
+.sub{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,54px);margin:0 0 14px}
+footer{max-width:1100px;margin:auto;display:flex;justify-content:space-between;padding:18px 8px 30px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+footer a{color:var(--fg);cursor:pointer;text-decoration:none}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(10,15,25,.94);display:none;z-index:50;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+#lb.on{display:flex}#lb img{max-width:94vw;max-height:82vh;object-fit:contain}
+#lb .x{position:absolute;top:12px;right:20px;color:#fff;font-size:36px;background:none;border:0;cursor:pointer}
+#lb .nv{position:absolute;top:50%;color:#fff;font-size:44px;background:none;border:0;cursor:pointer}
+.cmp{position:relative}.cmp img{display:block}.cmp .tp{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}.cmp .tp img{width:100%;height:100%;max-width:none;max-height:none}
+.cmp input{position:absolute;left:0;right:0;bottom:-30px;width:100%}
+#lbcap{color:#fff;margin-top:38px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+/* admin */
+#login,#panel{position:fixed;z-index:60;background:#fff;color:var(--fg);display:none;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#login{top:50%;left:50%;transform:translate(-50%,-50%);width:min(340px,90vw)}
+#panel{top:0;right:0;bottom:0;width:min(470px,100vw);overflow:auto}
+#panel label{display:block;font-weight:700;font-size:11px;margin:14px 0 4px;letter-spacing:.06em;text-transform:uppercase}
+#panel input,#panel textarea,#login input{width:100%;padding:8px;border:1px solid var(--bd);font:13px 'DM Sans',sans-serif}
+#panel textarea{min-height:100px}
+.bt{background:var(--navy);color:#fff;border:0;padding:9px 16px;cursor:pointer;font:700 11px 'DM Sans';letter-spacing:.1em;text-transform:uppercase}.bt.s{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+@media(max-width:760px){.hero,.pres,.gh,.tw{grid-template-columns:1fr}.toc{border:0;padding:0;margin-top:30px}.box{height:300px}.arr{top:130px}.arr.l{left:-6px}.arr.r{right:-6px}}
+</style>
+</head>
+<body>
+<div class="top"><span id="tbrand"></span><span><a href="#contenido">Ver contenido</a> &nbsp; <button class="vc" id="editBtn" style="display:none" onclick="openPanel()">✎ Editar contenido</button></span></div>
+<div class="page">
+<div class="hero"><div class="l"><div class="eyebrow" style="color:var(--gold)" id="h-eye"></div><h1 id="h-t"></h1><div class="rule"></div><p id="h-p"></p><div style="margin-top:26px"><div class="nm">Professional freelance</div><div class="nmv" id="h-nm"></div></div></div><div class="r" id="heroImg"><span>Edición de muestra</span></div></div>
+
+<div class="sec" id="contenido"><div class="pres"><div><div class="eyebrow">Presentación</div><h2 id="p-t"></h2><p id="p-p"></p></div><div class="toc"><h3>Contenido</h3><div id="toc"></div></div></div><div class="pg"><span>Portafolio de anuarios</span><span>02 / 08</span></div></div>
+
+<div id="galleries"></div>
+
+<div class="sec" id="info"><div class="eyebrow">06 / Información comercial</div><h2 class="sub">Tarifario<br>por anuario.</h2><p class="note" style="max-width:560px;margin-top:0" id="i-intro"></p>
+<div class="tw"><div><h3>Tarifas de diseño</h3><div id="tar"></div><p class="note" id="i-nota"></p></div><div><h3>Términos y condiciones</h3><ul id="terms"></ul><h3 style="margin-top:36px">Contacto</h3><div class="ct" id="ct"></div></div></div>
+<div class="pg"><span>Portafolio de anuarios</span><span>08 / 08</span></div></div>
+</div>
+<footer><span id="fbrand"></span><a onclick="showLogin()">Acceso administrador</a></footer>
+
+<div id="lb"><button class="x" onclick="closeLb()">×</button><button class="nv" style="left:14px" onclick="step(-1)">‹</button><button class="nv" style="right:14px" onclick="step(1)">›</button><div id="lbbody"></div><div id="lbcap"></div></div>
+
+<div id="login"><h3 style="margin-top:0;font-family:'Playfair Display',serif;font-weight:400">Administrador</h3><input type="password" id="pw" placeholder="Clave" onkeydown="if(event.key==='Enter')doLogin()"><p id="lerr" style="color:#dc2626;font-size:12px"></p><button class="bt" onclick="doLogin()">Ingresar</button> <button class="bt s" onclick="$('login').style.display='none'">Cancelar</button></div>
+
+<div id="panel"><h3 style="margin-top:0;font-family:'Playfair Display',serif;font-weight:400;font-size:22px">Editar contenido</h3>
+<label>Nombre (aparece en portada)</label><input id="f-nombre">
+<label>Frase superior de portada</label><input id="f-eye">
+<label>Título de portada (una línea por renglón)</label><textarea id="f-ht" style="min-height:60px"></textarea>
+<label>Texto de portada</label><textarea id="f-hp" style="min-height:60px"></textarea>
+<label>Presentación: título</label><input id="f-pt">
+<label>Presentación: texto</label><textarea id="f-pp" style="min-height:70px"></textarea>
+<label>Secciones (5 líneas, en orden: Colorización, Individuales, Grupales escolares, Grupales familiares, Cuadros) — Título | Descripción</label><textarea id="f-sec" style="min-height:170px"></textarea>
+<label>Texto introductorio del tarifario</label><textarea id="f-ii" style="min-height:60px"></textarea>
+<label>Tarifas (Servicio | Precio)</label><textarea id="f-tar"></textarea>
+<label>Nota bajo las tarifas</label><textarea id="f-nota" style="min-height:60px"></textarea>
+<label>Términos y condiciones (una viñeta por línea)</label><textarea id="f-terms" style="min-height:190px"></textarea>
+<label>Correo</label><input id="f-mail"><label>Teléfono</label><input id="f-tel">
+<p><button class="bt" onclick="saveP()">Guardar y ver</button> <button class="bt s" onclick="exportJ()">Exportar content.json</button> <button class="bt s" onclick="$('panel').style.display='none'">Cerrar</button> <button class="bt s" onclick="logout()">Salir</button></p>
+<p class="note">Los cambios se ven al instante en tu navegador. Para que los vean tus clientes, pulsa “Exportar” y sube <b>content.json</b> junto a index.html.</p></div>
+
+<script>
+const CONFIG={
+  FOLDER_ID:"1tlcY7Wye_Faq3bm6oroyKLHt1alIROgg",
+  SCRIPT_URL:"https://script.google.com/macros/s/AKfycbxryZXojwJ9Pan2LtvWEtF_rfxfELxg-7nAticRbSwGa_pGos8jRekCebap54z0eZ8M/exec",
+  API_KEY:"",
+  ADMIN_HASH:"6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6"
+};
+/* clave = nombre de carpeta normalizado */
+const SECS=[
+ {k:"COLORIZACION",n:"01",e:"Colorización: antes y después",cap:"Imagen original"},
+ {k:"INDIVIDUALES",n:"02",e:"Foto individual o portada",cap:"Foto individual o portada"},
+ {k:"GRUPALES ESCOLARES",n:"03",e:"Fotos grupales escolares",cap:"Fotos grupales escolares"},
+ {k:"GRUPALES FAMILIARES",n:"04",e:"Fotos familiares",cap:"Fotos familiares"},
+ {k:"CUADROS",n:"05",e:"Cuadros de promoción",cap:"Cuadro de promoción"}];
+const DEF={nombre:"Tu nombre",eyebrow:"Memorias que perduran",hero:"Portafolio de\nDiseño de\nAnuarios",heroP:"Retratos, grupos escolares y familias. Cada proyecto integra colorización, edición y montaje.",
+ presT:"Cada historia merece ser recordada.",presP:"Este portafolio presenta el trabajo de diseño de anuarios según el formato de las imágenes: foto individual o portada, fotografías grupales escolares y fotografías familiares. Cada propuesta contempla colorización, edición y montaje editorial.",
+ sec:[["Color que devuelve la vida.","Una mirada al proceso de colorización: de la imagen original al resultado final, conservando la esencia de cada recuerdo."],["Retratos con identidad.","Composiciones de portada y fotografías individuales con colorización, edición y montaje para destacar a cada protagonista."],["Una historia compartida.","Diseños para grupos escolares que armonizan las fotografías colectivas mediante colorización, edición y montaje editorial."],["Vínculos que perduran.","Páginas dedicadas a los recuerdos familiares, con colorización, edición y montaje respetuosos de cada imagen."],["Una generación para recordar.","Cuadros de promoción diseñados para celebrar cada generación. Espacios para incorporar tus trabajos realizados y apreciar sus detalles de composición."]],
+ intro:"Cada anuario se cotiza por trabajo realizado, según los formatos incluidos, cantidad de páginas, volumen de imágenes, colorización, edición, montaje y calendario de producción.",
+ tarifas:[["Foto individual o portada","Cotización por anuario"],["Fotos grupales escolares","Cotización por anuario"],["Fotos familiares","Cotización por anuario"]],
+ nota:"La propuesta detallada del trabajo de colorización, edición y montaje aplicable a cada anuario antes de iniciar. Impresión, toma fotográfica y servicios adicionales se cotizan por separado.",
+ terms:["El alcance, los entregables y los plazos se acuerdan por escrito antes del inicio.","Los cambios fuera del alcance aprobado pueden requerir ajustes al presupuesto.","La institución aporta los textos, fotografías y autorizaciones de uso necesarias.","La entrega final se realiza tras la aprobación del diseño y según las condiciones acordadas en la propuesta."],
+ mail:"",tel:""};
+let C=JSON.parse(JSON.stringify(DEF)),isAdmin=false,flat=[],cur=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim().toUpperCase();
+
+async function loadContent(){
+  try{const r=await fetch("content.json",{cache:"no-store"});if(r.ok)C={...C,...await r.json()}}catch(e){}
+  try{const l=localStorage.getItem("pf_draft");if(l&&sessionStorage.getItem("adm")==="1")C={...C,...JSON.parse(l)}}catch(e){}
+  render()
+}
+function render(){
+  const nm=C.nombre||"";$("tbrand").textContent="Portafolio de anuarios";$("fbrand").textContent=nm?nm+" · Portafolio":"Portafolio de anuarios";
+  $("h-eye").textContent=C.eyebrow;
+  const hl=C.hero.split("\n");$("h-t").innerHTML=hl.map((l,i)=>i===0&&hl.length>1?`<small>${esc(l)}</small>`:esc(l)+"<br>").join("");
+  $("h-p").textContent=C.heroP;$("h-nm").textContent=nm;
+  $("p-t").textContent=C.presT;$("p-p").textContent=C.presP;
+  $("toc").innerHTML=SECS.map(s=>`<a href="#s${s.n}"><b>${s.n}</b>${esc(s.e)}<i>↗</i></a>`).join("")+`<a href="#info"><b>06</b>Tarifario, condiciones y contacto<i>↗</i></a>`;
+  document.querySelectorAll(".sec[data-n]").forEach(el=>{const i=+el.dataset.n-1;el.querySelector("h2").textContent=C.sec[i][0];el.querySelector(".gh p").textContent=C.sec[i][1]});
+  $("i-intro").textContent=C.intro;
+  $("tar").innerHTML=C.tarifas.map(t=>`<div class="row"><b>${esc(t[0])}</b><em>${esc(t[1])}</em></div>`).join("");
+  $("i-nota").textContent=C.nota;
+  $("terms").innerHTML=C.terms.map(t=>`<li>${esc(t)}</li>`).join("");
+  $("ct").innerHTML=`<p>Para solicitar una propuesta, comparte el nivel, la cantidad estimada de páginas y la fecha prevista de entrega.</p><p><b>Correo electrónico:</b> ${C.mail?`<a href="mailto:${esc(C.mail)}">${esc(C.mail)}</a>`:"pendiente de incorporar"}<br><b>Teléfono:</b> ${esc(C.tel)||"pendiente de incorporar"}</p>`
+}
+/* ADMIN */
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function showLogin(){if(isAdmin)return openPanel();$("login").style.display="block";$("pw").focus()}
+async function doLogin(){if(await sha($("pw").value)===CONFIG.ADMIN_HASH){isAdmin=true;sessionStorage.setItem("adm","1");$("login").style.display="none";$("pw").value="";$("lerr").textContent="";$("editBtn").style.display="";openPanel()}else $("lerr").textContent="Clave incorrecta"}
+function logout(){isAdmin=false;sessionStorage.removeItem("adm");$("panel").style.display="none";$("editBtn").style.display="none"}
+const J=(a)=>a.map(r=>r.join(" | ")).join("\n"),P=v=>v.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(a=>a[0]);
+function openPanel(){
+  $("f-nombre").value=C.nombre;$("f-eye").value=C.eyebrow;$("f-ht").value=C.hero;$("f-hp").value=C.heroP;$("f-pt").value=C.presT;$("f-pp").value=C.presP;
+  $("f-sec").value=J(C.sec);$("f-ii").value=C.intro;$("f-tar").value=J(C.tarifas);$("f-nota").value=C.nota;$("f-terms").value=C.terms.join("\n");$("f-mail").value=C.mail;$("f-tel").value=C.tel;
+  $("panel").style.display="block"}
+function saveP(){
+  C.nombre=$("f-nombre").value;C.eyebrow=$("f-eye").value;C.hero=$("f-ht").value;C.heroP=$("f-hp").value;C.presT=$("f-pt").value;C.presP=$("f-pp").value;
+  const s=P($("f-sec").value);C.sec=SECS.map((_,i)=>[s[i]?.[0]||DEF.sec[i][0],s[i]?.[1]||""]);
+  C.intro=$("f-ii").value;C.tarifas=P($("f-tar").value);C.nota=$("f-nota").value;C.terms=$("f-terms").value.split("\n").map(x=>x.trim()).filter(Boolean);C.mail=$("f-mail").value;C.tel=$("f-tel").value;
+  try{localStorage.setItem("pf_draft",JSON.stringify(C))}catch(e){}render()}
+function exportJ(){saveP();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,2)],{type:"application/json"}));a.download="content.json";a.click()}
+
+/* DRIVE */
+const thumb=(id,w)=>`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+async function list(parent){
+  if(CONFIG.SCRIPT_URL&&!CONFIG.SCRIPT_URL.startsWith("PEGA")){const r=await fetch(CONFIG.SCRIPT_URL+"?id="+parent);if(!r.ok)throw new Error("Script "+r.status);return await r.json()}
+  const q=encodeURIComponent(`'${parent}' in parents and trashed=false`);let out=[],tok="";
+  do{const r=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&key=${CONFIG.API_KEY}&pageSize=1000&fields=nextPageToken,files(id,name,mimeType)${tok?"&pageToken="+tok:""}`);
+    if(!r.ok)throw new Error("Drive "+r.status);const j=await r.json();out=out.concat(j.files);tok=j.nextPageToken||""}while(tok);
+  return out}
+/* "1" = antes · "1(2)" = después */
+function build(files){
+  const imgs=files.filter(f=>f.mimeType.startsWith("image/")),key=f=>f.name.replace(/\.[^.]+$/,"").trim(),after={};
+  imgs.forEach(f=>{const m=key(f).match(/^(.*?)\s*\(2\)$/);if(m)after[m[1].trim()]=f});
+  return imgs.sort((a,b)=>nat(a.name,b.name)).filter(f=>!/\(2\)$/.test(key(f))).map(f=>after[key(f)]?{pair:true,a:f,b:after[key(f)]}:{pair:false,a:f})}
+function shell(s,i){
+  const el=document.createElement("div");el.className="sec";el.id="s"+s.n;el.dataset.n=s.n;
+  el.innerHTML=`<div class="eyebrow">${s.n} / ${esc(s.e)}</div><div class="gh"><h2></h2><p></p></div><div class="car"><div class="msg">Cargando fotos…</div></div><div class="pg"><span>Portafolio de anuarios</span><span>${String(i+3).padStart(2,"0")} / 08</span></div>`;
+  return el}
+async function load(){
+  SECS.forEach((s,i)=>$("galleries").appendChild(shell(s,i)));render();
+  const setMsg=t=>document.querySelectorAll(".car .msg").forEach(m=>m.textContent=t);
+  try{
+    const top=await list(CONFIG.FOLDER_ID),map={};
+    top.filter(f=>f.mimeType==="application/vnd.google-apps.folder").forEach(f=>map[norm(f.name)]=f.id);
+    let heroSet=false;
+    const pk=Object.keys(map).find(k=>k.startsWith("PORTADA"));
+    if(pk){try{const pi=build(await list(map[pk]));if(pi.length){$("heroImg").style.backgroundImage=`url(${thumb(pi[0].a.id,2000)})`;$("heroImg").style.backgroundPosition="center";$("heroImg").style.backgroundSize="cover";heroSet=true}}catch(e){}}
+    for(const s of SECS){
+      const car=$("s"+s.n).querySelector(".car"),id=map[s.k];
+      if(!id){car.innerHTML=`<div class="msg">No encontré la carpeta “${s.k}” en tu Drive.</div>`;continue}
+      const items=build(await list(id));
+      if(!items.length){car.innerHTML=`<div class="msg">Esta carpeta aún no tiene fotos.</div>`;continue}
+      if(s.k==="INDIVIDUALES"&&!heroSet){$("heroImg").style.backgroundImage=`url(${thumb(items[0].a.id,1400)})`;heroSet=true}
+      const st=flat.length;items.forEach(it=>flat.push({...it,sec:s.e}));
+      car.innerHTML=`<button class="arr l">‹</button><div class="track">${items.map((it,i)=>{const n=String(i+1).padStart(2,"0");
+        return `<div class="it" data-i="${st+i}"><div class="box">${it.pair?`<img loading="lazy" src="${thumb(it.a.id,900)}" alt="Antes"><img loading="lazy" src="${thumb(it.b.id,900)}" alt="Después">`:`<img loading="lazy" src="${thumb(it.a.id,900)}" alt="">`}</div>${it.pair?`<div class="cap2"><span><b>Antes</b>Imagen original</span><span><b>Después</b>Resultado final</span></div>`:`<div class="cap"><b>Muestra ${n}</b><span>${esc(s.cap)}</span></div>`}</div>`}).join("")}</div><button class="arr r">›</button>`;
+      const tr=car.querySelector(".track");
+      car.querySelector(".l").onclick=()=>tr.scrollBy({left:-tr.clientWidth*.8,behavior:"smooth"});
+      car.querySelector(".r").onclick=()=>tr.scrollBy({left:tr.clientWidth*.8,behavior:"smooth"});
+      car.querySelectorAll(".it").forEach(n=>n.querySelector(".box").onclick=()=>openLb(+n.dataset.i))}
+  }catch(e){setMsg("No se pudieron cargar las fotos ("+e.message+"). Revisa la API key (restricciones) y que la carpeta sea pública.")}
+}
+/* LIGHTBOX */
+function openLb(i){cur=i;const it=flat[i];$("lb").classList.add("on");
+  if(it.pair){$("lbbody").innerHTML=`<div class="cmp"><img src="${thumb(it.a.id,2000)}" alt="Antes"><div class="tp" id="tp"><img src="${thumb(it.b.id,2000)}" alt="Después"></div><input type="range" min="0" max="100" value="50" oninput="$('tp').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)'"></div>`;$("lbcap").textContent="Después (izquierda) · Antes (derecha) — desliza para comparar"}
+  else{$("lbbody").innerHTML=`<img src="${thumb(it.a.id,2000)}" alt="">`;$("lbcap").textContent=it.sec}}
+function closeLb(){$("lb").classList.remove("on");$("lbbody").innerHTML=""}
+function step(d){openLb((cur+d+flat.length)%flat.length)}
+document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+$("lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLb()});
+if(sessionStorage.getItem("adm")==="1"){isAdmin=true;$("editBtn").style.display=""}
+loadContent().then(load);
+</script>
+</body>
+</html>
