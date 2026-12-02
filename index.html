@@ -74,6 +74,18 @@ footer a{color:var(--fg);cursor:pointer;text-decoration:none}
 #panel textarea{min-height:100px}
 .bt{background:var(--navy);color:#fff;border:0;padding:9px 16px;cursor:pointer;font:700 11px 'DM Sans';letter-spacing:.1em;text-transform:uppercase}.bt.s{background:#fff;color:var(--navy);border:1px solid var(--navy)}
 @media(max-width:760px){.hero,.pres,.gh,.tw{grid-template-columns:1fr}.toc{border:0;padding:0;margin-top:30px}.box{height:300px}.arr{top:130px}.arr.l{left:-6px}.arr.r{right:-6px}}
+
+.stage{position:relative;background:var(--gray);padding:18px 54px}
+.view{display:flex;justify-content:center}
+.view .box{height:auto;width:100%;justify-content:center;align-items:center;background:none;min-height:260px;cursor:zoom-in}
+.view .box img{height:auto;max-height:520px;width:auto;max-width:100%;min-width:0}
+.view .box.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.view .box.pr figure{margin:0}
+.view .box.pr img{width:100%;height:440px;max-height:none;object-fit:cover;display:block}
+.view figcaption{margin-top:8px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a3a3a3}.view figcaption b{display:block;color:var(--fg)}
+.stage .arr{top:50%;transform:translateY(-50%)}.stage .arr.l{left:8px}.stage .arr.r{right:8px}
+.cnt{display:flex;justify-content:space-between;margin-top:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a3a3a3}.cnt b{color:var(--fg)}
+@media(max-width:760px){.stage{padding:10px 40px}.view .box.pr img{height:220px}.view .box img{max-height:380px}.stage .arr{width:34px;height:34px}.stage .arr.l{left:3px}.stage .arr.r{right:3px}}
 </style>
 </head>
 <body>
@@ -208,12 +220,19 @@ async function load(){
       if(!items.length){car.innerHTML=`<div class="msg">Esta carpeta aún no tiene fotos.</div>`;continue}
       if(s.k==="INDIVIDUALES"&&!heroSet){$("heroImg").style.backgroundImage=`url(${thumb(items[0].a.id,1400)})`;heroSet=true}
       const st=flat.length;items.forEach(it=>flat.push({...it,sec:s.e}));
-      car.innerHTML=`<button class="arr l">‹</button><div class="track">${items.map((it,i)=>{const n=String(i+1).padStart(2,"0");
-        return `<div class="it" data-i="${st+i}"><div class="box">${it.pair?`<img loading="lazy" src="${thumb(it.a.id,900)}" alt="Antes"><img loading="lazy" src="${thumb(it.b.id,900)}" alt="Después">`:`<img loading="lazy" src="${thumb(it.a.id,900)}" alt="">`}</div>${it.pair?`<div class="cap2"><span><b>Antes</b>Imagen original</span><span><b>Después</b>Resultado final</span></div>`:`<div class="cap"><b>Muestra ${n}</b><span>${esc(s.cap)}</span></div>`}</div>`}).join("")}</div><button class="arr r">›</button>`;
-      const tr=car.querySelector(".track");
-      car.querySelector(".l").onclick=()=>tr.scrollBy({left:-tr.clientWidth*.8,behavior:"smooth"});
-      car.querySelector(".r").onclick=()=>tr.scrollBy({left:tr.clientWidth*.8,behavior:"smooth"});
-      car.querySelectorAll(".it").forEach(n=>n.querySelector(".box").onclick=()=>openLb(+n.dataset.i))}
+      let k=0;
+      car.innerHTML=`<div class="stage"><button class="arr l" aria-label="Anterior">‹</button><div class="view"></div><button class="arr r" aria-label="Siguiente">›</button></div><div class="cnt"></div>`;
+      const view=car.querySelector(".view"),cnt=car.querySelector(".cnt");
+      const show=()=>{const it=items[k],n=String(k+1).padStart(2,"0");
+        view.innerHTML=it.pair?`<div class="box pr"><figure><img src="${thumb(it.a.id,1200)}" alt="Antes"><figcaption><b>Antes</b>Imagen original</figcaption></figure><figure><img src="${thumb(it.b.id,1200)}" alt="Después"><figcaption><b>Después</b>Resultado final</figcaption></figure></div>`:`<div class="box"><img src="${thumb(it.a.id,1400)}" alt=""></div>`;
+        view.querySelector(".box").onclick=()=>openLb(st+k);
+        cnt.innerHTML=`<b>Muestra ${n}</b><span>${k+1} / ${items.length} · ${esc(s.cap)}</span>`;
+        const nx=items[(k+1)%items.length];[nx.a,nx.b].forEach(f=>{if(f)new Image().src=thumb(f.id,it.pair?1200:1400)})};
+      const go=d=>{k=(k+d+items.length)%items.length;show()};
+      car.querySelector(".l").onclick=()=>go(-1);car.querySelector(".r").onclick=()=>go(1);
+      let x0=null;view.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+      view.addEventListener("touchend",e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?1:-1);x0=null});
+      show()}
   }catch(e){setMsg("No se pudieron cargar las fotos ("+e.message+"). Revisa la API key (restricciones) y que la carpeta sea pública.")}
 }
 /* LIGHTBOX */
