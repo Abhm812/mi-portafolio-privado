@@ -126,7 +126,7 @@ footer a{color:var(--fg);cursor:pointer;text-decoration:none}
 <label>Herramientas (Nombre | URL de la imagen, una por línea)</label><textarea id="f-tools" style="min-height:130px"></textarea>
 <label>Correo</label><input id="f-mail"><label>Teléfono</label><input id="f-tel">
 <p><button class="bt" onclick="saveP()">Guardar y ver</button> <button class="bt s" onclick="exportJ()">Exportar content.json</button> <button class="bt s" onclick="$('panel').style.display='none'">Cerrar</button> <button class="bt s" onclick="logout()">Salir</button></p>
-<p class="note">Los cambios se ven al instante en tu navegador. Para que los vean tus clientes, pulsa “Exportar” y sube <b>content.json</b> junto a index.html.</p></div>
+<p id="sv" class="note"></p><p class="note">“Guardar y ver” publica los cambios para todos los visitantes. “Exportar” es solo una copia de respaldo.</p></div>
 
 <script>
 const CONFIG={
@@ -151,14 +151,16 @@ const DEF={nombre:"Tu nombre",eyebrow:"Memorias que perduran",hero:"Portafolio d
  terms:["El alcance, los entregables y los plazos se acuerdan por escrito antes del inicio.","Los cambios fuera del alcance aprobado pueden requerir ajustes al presupuesto.","La institución aporta los textos, fotografías y autorizaciones de uso necesarias.","La entrega final se realiza tras la aprobación del diseño y según las condiciones acordadas en la propuesta."],
  tools:[["Photoshop","https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/960px-Adobe_Photoshop_CC_icon.svg.png"],["Lightroom","https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Adobe_Photoshop_Lightroom_Classic_CC_icon.svg/960px-Adobe_Photoshop_Lightroom_Classic_CC_icon.svg.png"],["Canva Pro","https://thumb.wikimedia.org/wikipedia/en/thumb/b/bb/Canva_Logo.svg/1280px-Canva_Logo.svg.png"]],
  mail:"",tel:""};
+let ADMPASS=sessionStorage.getItem("apw")||"";
 let C=JSON.parse(JSON.stringify(DEF)),isAdmin=false,flat=[],cur=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim().toUpperCase();
 
 async function loadContent(){
-  try{const r=await fetch("content.json",{cache:"no-store"});if(r.ok)C={...C,...await r.json()}}catch(e){}
-  try{const l=localStorage.getItem("pf_draft");if(l&&sessionStorage.getItem("adm")==="1")C={...C,...JSON.parse(l)}}catch(e){}
+  let ok=false;
+  try{const r=await fetch(CONFIG.SCRIPT_URL+"?action=content&t="+Date.now(),{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&Object.keys(j).length){C={...C,...j};ok=true}}}catch(e){}
+  if(!ok){try{const r=await fetch("content.json",{cache:"no-store"});if(r.ok)C={...C,...await r.json()}}catch(e){}}
   render()
 }
 function render(){
@@ -179,19 +181,24 @@ function render(){
 /* ADMIN */
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function showLogin(){if(isAdmin)return openPanel();$("login").style.display="block";$("pw").focus()}
-async function doLogin(){if(await sha($("pw").value)===CONFIG.ADMIN_HASH){isAdmin=true;sessionStorage.setItem("adm","1");$("login").style.display="none";$("pw").value="";$("lerr").textContent="";$("editBtn").style.display="";openPanel()}else $("lerr").textContent="Clave incorrecta"}
-function logout(){isAdmin=false;sessionStorage.removeItem("adm");$("panel").style.display="none";$("editBtn").style.display="none"}
+async function doLogin(){if(await sha($("pw").value)===CONFIG.ADMIN_HASH){isAdmin=true;ADMPASS=$("pw").value;sessionStorage.setItem("adm","1");sessionStorage.setItem("apw",ADMPASS);$("login").style.display="none";$("pw").value="";$("lerr").textContent="";$("editBtn").style.display="";openPanel()}else $("lerr").textContent="Clave incorrecta"}
+function logout(){isAdmin=false;sessionStorage.removeItem("adm");sessionStorage.removeItem("apw");ADMPASS="";$("panel").style.display="none";$("editBtn").style.display="none"}
 const J=(a)=>a.map(r=>r.join(" | ")).join("\n"),P=v=>v.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(a=>a[0]);
 function openPanel(){
   $("f-nombre").value=C.nombre;$("f-eye").value=C.eyebrow;$("f-ht").value=C.hero;$("f-hp").value=C.heroP;$("f-pt").value=C.presT;$("f-pp").value=C.presP;
   $("f-sec").value=J(C.sec);$("f-ii").value=C.intro;$("f-tar").value=J(C.tarifas);$("f-nota").value=C.nota;$("f-terms").value=C.terms.join("\n");$("f-tools").value=J(C.tools);$("f-mail").value=C.mail;$("f-tel").value=C.tel;
   $("panel").style.display="block"}
-function saveP(){
+function collect(){
   C.nombre=$("f-nombre").value;C.eyebrow=$("f-eye").value;C.hero=$("f-ht").value;C.heroP=$("f-hp").value;C.presT=$("f-pt").value;C.presP=$("f-pp").value;
   const s=P($("f-sec").value);C.sec=SECS.map((_,i)=>[s[i]?.[0]||DEF.sec[i][0],s[i]?.[1]||""]);
   C.intro=$("f-ii").value;C.tarifas=P($("f-tar").value);C.nota=$("f-nota").value;C.terms=$("f-terms").value.split("\n").map(x=>x.trim()).filter(Boolean);C.tools=P($("f-tools").value);C.mail=$("f-mail").value;C.tel=$("f-tel").value;
-  try{localStorage.setItem("pf_draft",JSON.stringify(C))}catch(e){}render()}
-function exportJ(){saveP();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,2)],{type:"application/json"}));a.download="content.json";a.click()}
+  }
+async function saveP(){
+  collect();render();const sv=$("sv");sv.style.color="#6b7280";sv.textContent="Guardando…";
+  try{const r=await fetch(CONFIG.SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({pass:ADMPASS,content:C})});const j=await r.json();
+    if(j.ok){sv.style.color="#15803d";sv.textContent="✓ Guardado. Ya lo ven todos los visitantes."}else{sv.style.color="#dc2626";sv.textContent="No se guardó: la clave del script no coincide."}
+  }catch(e){sv.style.color="#dc2626";sv.textContent="No se pudo guardar ("+e.message+"). Revisa que el script esté actualizado."}}
+function exportJ(){collect();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,2)],{type:"application/json"}));a.download="content.json";a.click()}
 
 /* DRIVE */
 const thumb=(id,w)=>`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
