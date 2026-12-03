@@ -86,6 +86,9 @@ footer a{color:var(--fg);cursor:pointer;text-decoration:none}
 .stage .arr{top:50%;transform:translateY(-50%)}.stage .arr.l{left:8px}.stage .arr.r{right:8px}
 .cnt{display:flex;justify-content:space-between;margin-top:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a3a3a3}.cnt b{color:var(--fg)}
 @media(max-width:760px){.stage{padding:10px 40px}.view .box.pr img{height:220px}.view .box img{max-height:380px}.stage .arr{width:34px;height:34px}.stage .arr.l{left:3px}.stage .arr.r{right:3px}}
+.tools{display:flex;flex-wrap:wrap;gap:34px;margin-top:18px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;width:110px;text-align:center}
+.tool img{width:64px;height:64px;object-fit:contain}
 </style>
 </head>
 <body>
@@ -99,6 +102,7 @@ footer a{color:var(--fg);cursor:pointer;text-decoration:none}
 
 <div class="sec" id="info"><div class="eyebrow">06 / Información comercial</div><h2 class="sub">Tarifario<br>por anuario.</h2><p class="note" style="max-width:560px;margin-top:0" id="i-intro"></p>
 <div class="tw"><div><h3>Tarifas de diseño</h3><div id="tar"></div><p class="note" id="i-nota"></p></div><div><h3>Términos y condiciones</h3><ul id="terms"></ul><h3 style="margin-top:36px">Contacto</h3><div class="ct" id="ct"></div></div></div>
+<h3 style="font-family:'Playfair Display',serif;font-weight:400;font-size:20px;margin:44px 0 0">Herramientas de trabajo</h3><div class="tools" id="tools"></div>
 <div class="pg"><span>Portafolio de anuarios</span><span>08 / 08</span></div></div>
 </div>
 <footer><span id="fbrand"></span><a onclick="showLogin()">Acceso administrador</a></footer>
@@ -119,6 +123,7 @@ footer a{color:var(--fg);cursor:pointer;text-decoration:none}
 <label>Tarifas (Servicio | Precio)</label><textarea id="f-tar"></textarea>
 <label>Nota bajo las tarifas</label><textarea id="f-nota" style="min-height:60px"></textarea>
 <label>Términos y condiciones (una viñeta por línea)</label><textarea id="f-terms" style="min-height:190px"></textarea>
+<label>Herramientas (Nombre | URL de la imagen, una por línea)</label><textarea id="f-tools" style="min-height:130px"></textarea>
 <label>Correo</label><input id="f-mail"><label>Teléfono</label><input id="f-tel">
 <p><button class="bt" onclick="saveP()">Guardar y ver</button> <button class="bt s" onclick="exportJ()">Exportar content.json</button> <button class="bt s" onclick="$('panel').style.display='none'">Cerrar</button> <button class="bt s" onclick="logout()">Salir</button></p>
 <p class="note">Los cambios se ven al instante en tu navegador. Para que los vean tus clientes, pulsa “Exportar” y sube <b>content.json</b> junto a index.html.</p></div>
@@ -144,6 +149,7 @@ const DEF={nombre:"Tu nombre",eyebrow:"Memorias que perduran",hero:"Portafolio d
  tarifas:[["Foto individual o portada","Cotización por anuario"],["Fotos grupales escolares","Cotización por anuario"],["Fotos familiares","Cotización por anuario"]],
  nota:"La propuesta detallada del trabajo de colorización, edición y montaje aplicable a cada anuario antes de iniciar. Impresión, toma fotográfica y servicios adicionales se cotizan por separado.",
  terms:["El alcance, los entregables y los plazos se acuerdan por escrito antes del inicio.","Los cambios fuera del alcance aprobado pueden requerir ajustes al presupuesto.","La institución aporta los textos, fotografías y autorizaciones de uso necesarias.","La entrega final se realiza tras la aprobación del diseño y según las condiciones acordadas en la propuesta."],
+ tools:[["Photoshop","https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/960px-Adobe_Photoshop_CC_icon.svg.png"],["Lightroom","https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Adobe_Photoshop_Lightroom_Classic_CC_icon.svg/960px-Adobe_Photoshop_Lightroom_Classic_CC_icon.svg.png"],["Canva Pro","https://thumb.wikimedia.org/wikipedia/en/thumb/b/bb/Canva_Logo.svg/1280px-Canva_Logo.svg.png"]],
  mail:"",tel:""};
 let C=JSON.parse(JSON.stringify(DEF)),isAdmin=false,flat=[],cur=0;
 const $=id=>document.getElementById(id);
@@ -167,6 +173,7 @@ function render(){
   $("tar").innerHTML=C.tarifas.map(t=>`<div class="row"><b>${esc(t[0])}</b><em>${esc(t[1])}</em></div>`).join("");
   $("i-nota").textContent=C.nota;
   $("terms").innerHTML=C.terms.map(t=>`<li>${esc(t)}</li>`).join("");
+  $("tools").innerHTML=C.tools.map(t=>`<div class="tool"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(t[1])}" alt="${esc(t[0])}"><span>${esc(t[0])}</span></div>`).join("");
   $("ct").innerHTML=`<p>Para solicitar una propuesta, comparte el nivel, la cantidad estimada de páginas y la fecha prevista de entrega.</p><p><b>Correo electrónico:</b> ${C.mail?`<a href="mailto:${esc(C.mail)}">${esc(C.mail)}</a>`:"pendiente de incorporar"}<br><b>Teléfono:</b> ${esc(C.tel)||"pendiente de incorporar"}</p>`
 }
 /* ADMIN */
@@ -177,12 +184,12 @@ function logout(){isAdmin=false;sessionStorage.removeItem("adm");$("panel").styl
 const J=(a)=>a.map(r=>r.join(" | ")).join("\n"),P=v=>v.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(a=>a[0]);
 function openPanel(){
   $("f-nombre").value=C.nombre;$("f-eye").value=C.eyebrow;$("f-ht").value=C.hero;$("f-hp").value=C.heroP;$("f-pt").value=C.presT;$("f-pp").value=C.presP;
-  $("f-sec").value=J(C.sec);$("f-ii").value=C.intro;$("f-tar").value=J(C.tarifas);$("f-nota").value=C.nota;$("f-terms").value=C.terms.join("\n");$("f-mail").value=C.mail;$("f-tel").value=C.tel;
+  $("f-sec").value=J(C.sec);$("f-ii").value=C.intro;$("f-tar").value=J(C.tarifas);$("f-nota").value=C.nota;$("f-terms").value=C.terms.join("\n");$("f-tools").value=J(C.tools);$("f-mail").value=C.mail;$("f-tel").value=C.tel;
   $("panel").style.display="block"}
 function saveP(){
   C.nombre=$("f-nombre").value;C.eyebrow=$("f-eye").value;C.hero=$("f-ht").value;C.heroP=$("f-hp").value;C.presT=$("f-pt").value;C.presP=$("f-pp").value;
   const s=P($("f-sec").value);C.sec=SECS.map((_,i)=>[s[i]?.[0]||DEF.sec[i][0],s[i]?.[1]||""]);
-  C.intro=$("f-ii").value;C.tarifas=P($("f-tar").value);C.nota=$("f-nota").value;C.terms=$("f-terms").value.split("\n").map(x=>x.trim()).filter(Boolean);C.mail=$("f-mail").value;C.tel=$("f-tel").value;
+  C.intro=$("f-ii").value;C.tarifas=P($("f-tar").value);C.nota=$("f-nota").value;C.terms=$("f-terms").value.split("\n").map(x=>x.trim()).filter(Boolean);C.tools=P($("f-tools").value);C.mail=$("f-mail").value;C.tel=$("f-tel").value;
   try{localStorage.setItem("pf_draft",JSON.stringify(C))}catch(e){}render()}
 function exportJ(){saveP();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(C,null,2)],{type:"application/json"}));a.download="content.json";a.click()}
 
@@ -212,11 +219,12 @@ async function load(){
     top.filter(f=>f.mimeType==="application/vnd.google-apps.folder").forEach(f=>map[norm(f.name)]=f.id);
     let heroSet=false;
     const pk=Object.keys(map).find(k=>k.startsWith("PORTADA"));
-    if(pk){try{const pi=build(await list(map[pk]));if(pi.length){$("heroImg").style.backgroundImage=`url(${thumb(pi[0].a.id,2000)})`;$("heroImg").style.backgroundPosition="center";$("heroImg").style.backgroundSize="cover";heroSet=true}}catch(e){}}
+    if(pk){try{const pi=build(await list(map[pk]));if(pi.length){$("heroImg").style.backgroundImage=`url(${thumb(pi[0].a.id,1600)})`;$("heroImg").style.backgroundPosition="center";$("heroImg").style.backgroundSize="cover";heroSet=true}}catch(e){}}
+    const pre={};SECS.forEach(s=>{if(map[s.k])pre[s.k]=list(map[s.k]).catch(e=>e)});
     for(const s of SECS){
       const car=$("s"+s.n).querySelector(".car"),id=map[s.k];
       if(!id){car.innerHTML=`<div class="msg">No encontré la carpeta “${s.k}” en tu Drive.</div>`;continue}
-      const items=build(await list(id));
+      const lr=await pre[s.k];if(lr instanceof Error)throw lr;const items=build(lr);
       if(!items.length){car.innerHTML=`<div class="msg">Esta carpeta aún no tiene fotos.</div>`;continue}
       if(s.k==="INDIVIDUALES"&&!heroSet){$("heroImg").style.backgroundImage=`url(${thumb(items[0].a.id,1400)})`;heroSet=true}
       const st=flat.length;items.forEach(it=>flat.push({...it,sec:s.e}));
@@ -224,10 +232,10 @@ async function load(){
       car.innerHTML=`<div class="stage"><button class="arr l" aria-label="Anterior">‹</button><div class="view"></div><button class="arr r" aria-label="Siguiente">›</button></div><div class="cnt"></div>`;
       const view=car.querySelector(".view"),cnt=car.querySelector(".cnt");
       const show=()=>{const it=items[k],n=String(k+1).padStart(2,"0");
-        view.innerHTML=it.pair?`<div class="box pr"><figure><img src="${thumb(it.a.id,1200)}" alt="Antes"><figcaption><b>Antes</b>Imagen original</figcaption></figure><figure><img src="${thumb(it.b.id,1200)}" alt="Después"><figcaption><b>Después</b>Resultado final</figcaption></figure></div>`:`<div class="box"><img src="${thumb(it.a.id,1400)}" alt=""></div>`;
+        view.innerHTML=it.pair?`<div class="box pr"><figure><img src="${thumb(it.a.id,900)}" alt="Antes"><figcaption><b>Antes</b>Imagen original</figcaption></figure><figure><img src="${thumb(it.b.id,900)}" alt="Después"><figcaption><b>Después</b>Resultado final</figcaption></figure></div>`:`<div class="box"><img src="${thumb(it.a.id,1100)}" alt="" decoding="async"></div>`;
         view.querySelector(".box").onclick=()=>openLb(st+k);
         cnt.innerHTML=`<b>Muestra ${n}</b><span>${k+1} / ${items.length} · ${esc(s.cap)}</span>`;
-        const nx=items[(k+1)%items.length];[nx.a,nx.b].forEach(f=>{if(f)new Image().src=thumb(f.id,it.pair?1200:1400)})};
+        [1,-1].forEach(d=>{const nx=items[(k+d+items.length)%items.length];[nx.a,nx.b].forEach(f=>{if(f)new Image().src=thumb(f.id,it.pair?900:1100)})})};
       const go=d=>{k=(k+d+items.length)%items.length;show()};
       car.querySelector(".l").onclick=()=>go(-1);car.querySelector(".r").onclick=()=>go(1);
       let x0=null;view.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
@@ -237,8 +245,8 @@ async function load(){
 }
 /* LIGHTBOX */
 function openLb(i){cur=i;const it=flat[i];$("lb").classList.add("on");
-  if(it.pair){$("lbbody").innerHTML=`<div class="cmp"><img src="${thumb(it.a.id,2000)}" alt="Antes"><div class="tp" id="tp"><img src="${thumb(it.b.id,2000)}" alt="Después"></div><input type="range" min="0" max="100" value="50" oninput="$('tp').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)'"></div>`;$("lbcap").textContent="Después (izquierda) · Antes (derecha) — desliza para comparar"}
-  else{$("lbbody").innerHTML=`<img src="${thumb(it.a.id,2000)}" alt="">`;$("lbcap").textContent=it.sec}}
+  if(it.pair){$("lbbody").innerHTML=`<div class="cmp"><img src="${thumb(it.a.id,1600)}" alt="Antes"><div class="tp" id="tp"><img src="${thumb(it.b.id,1600)}" alt="Después"></div><input type="range" min="0" max="100" value="50" oninput="$('tp').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)'"></div>`;$("lbcap").textContent="Después (izquierda) · Antes (derecha) — desliza para comparar"}
+  else{$("lbbody").innerHTML=`<img src="${thumb(it.a.id,1600)}" alt="">`;$("lbcap").textContent=it.sec}}
 function closeLb(){$("lb").classList.remove("on");$("lbbody").innerHTML=""}
 function step(d){openLb((cur+d+flat.length)%flat.length)}
 document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
